@@ -100,17 +100,16 @@ body {
 /* AS WAS */
 .site-header {
   position: fixed;
-  z-index: 100;
-  top: 0;
-  left: 0;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 18px var(--gutter);
-  font-size: 14px;
-  font-weight: 700;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
   
     background: rgba(235, 240, 240, 0.92);
   backdrop-filter: blur(8px);
