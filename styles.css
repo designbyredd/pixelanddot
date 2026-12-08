@@ -6,8 +6,11 @@
     --muted: #92928d;
     --grid: rgba(32, 32, 30, .22);
     --gutter: 28px;
-    --serif: "Playfair Display", Georgia, serif;
-    --sans: "DM Sans", Arial, sans-serif;
+    --font-family-sctogroteska: SctoGroteskA;
+    --font-family-body: "SctoGroteskA",sans-serif;
+    --font-weight-regular: 300;
+    --font-weight-medium: 400;
+    --font-weight-bold: 700;
 }
 
 * {
