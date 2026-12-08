@@ -1,6 +1,5 @@
 # pixelanddot
 
-https://github.com/designbyredd/pixelanddot.git
-
+https://designbyredd.github.io/pixelanddot/
 
 portfolio for d/r
