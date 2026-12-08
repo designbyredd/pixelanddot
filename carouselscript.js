@@ -1,478 +1,430 @@
 
-/*
-  DESIGNBY.REDD — WORK CAROUSEL
-
-  PROJECT SETUP
-  -------------
-  Put your project mockup images in the /images folder.
-
-  Update each project below:
-  - title
-  - description
-  - image
-  - url
-
-  The carousel starts on project 05,
-  matching the RNDM reference screenshot.
-*/
+/* ========================================
+   DESIGNBY.REDD
+   Selected work carousel
+======================================== */
 
 
-// ========================================
 // PROJECT DATA
-// ========================================
 
 const projects = [
 
   {
     title: "Project One",
     description: "Brand identity | Art direction | 2024",
-    image: "images/project-01.webp",
-    url: "#"
+    image: "images/project-01.webp"
   },
 
   {
     title: "Project Two",
     description: "Website design | Development | 2024",
-    image: "images/project-02.webp",
-    url: "#"
+    image: "images/project-02.webp"
   },
 
   {
     title: "Project Three",
     description: "Branding | Design for print | 2024",
-    image: "images/project-03.webp",
-    url: "#"
+    image: "images/project-03.webp"
   },
 
   {
     title: "Project Four",
     description: "Digital design | UX & UI | 2024",
-    image: "images/project-04.webp",
-    url: "#"
+    image: "images/project-04.webp"
   },
 
   {
     title: "Vienna Insurance Group",
     description: "Corporate Platform | UX & UI Design, Senior Art Direction | for Kraftwerk | 2023 – today",
-    image: "images/project-05.webp",
-    url: "#"
+    image: "images/project-05.webp"
   },
 
   {
     title: "Project Six",
     description: "Brand identity | Website design | 2023",
-    image: "images/project-06.webp",
-    url: "#"
+    image: "images/project-06.webp"
   },
 
   {
     title: "Project Seven",
     description: "Creative direction | Digital design | 2023",
-    image: "images/project-07.webp",
-    url: "#"
+    image: "images/project-07.webp"
   },
 
   {
     title: "Project Eight",
     description: "Branding | Art direction | 2023",
-    image: "images/project-08.webp",
-    url: "#"
+    image: "images/project-08.webp"
   },
 
   {
     title: "Project Nine",
     description: "Website design | Development | 2023",
-    image: "images/project-09.webp",
-    url: "#"
+    image: "images/project-09.webp"
   },
 
   {
     title: "Project Ten",
     description: "Campaign | Design for print | 2023",
-    image: "images/project-10.webp",
-    url: "#"
+    image: "images/project-10.webp"
   },
 
   {
     title: "Project Eleven",
     description: "Brand identity | 2022",
-    image: "images/project-11.webp",
-    url: "#"
+    image: "images/project-11.webp"
   },
 
   {
     title: "Project Twelve",
     description: "Digital design | UX & UI | 2022",
-    image: "images/project-12.webp",
-    url: "#"
+    image: "images/project-12.webp"
   },
 
   {
     title: "Project Thirteen",
     description: "Art direction | 2022",
-    image: "images/project-13.webp",
-    url: "#"
+    image: "images/project-13.webp"
   },
 
   {
     title: "Project Fourteen",
     description: "Branding | Website design | 2022",
-    image: "images/project-14.webp",
-    url: "#"
+    image: "images/project-14.webp"
   },
 
   {
     title: "Project Fifteen",
     description: "Design for print | 2022",
-    image: "images/project-15.webp",
-    url: "#"
+    image: "images/project-15.webp"
   },
 
   {
     title: "Project Sixteen",
     description: "Digital experience | 2021",
-    image: "images/project-16.webp",
-    url: "#"
+    image: "images/project-16.webp"
   },
 
   {
     title: "Project Seventeen",
     description: "Brand identity | 2021",
-    image: "images/project-17.webp",
-    url: "#"
+    image: "images/project-17.webp"
   },
 
   {
     title: "Project Eighteen",
     description: "Website design | 2021",
-    image: "images/project-18.webp",
-    url: "#"
+    image: "images/project-18.webp"
   },
 
   {
     title: "Project Nineteen",
     description: "Art direction | 2021",
-    image: "images/project-19.webp",
-    url: "#"
+    image: "images/project-19.webp"
   },
 
   {
     title: "Project Twenty",
     description: "Branding | Design for print | 2021",
-    image: "images/project-20.webp",
-    url: "#"
+    image: "images/project-20.webp"
   }
 
 ];
 
 
-// ========================================
-// ELEMENTS
-// ========================================
+// HTML ELEMENTS
 
-const track = document.getElementById("projectTrack");
+const elements = {
 
-const windowEl = document.getElementById("projectWindow");
+  track: document.getElementById("projectTrack"),
 
-const currentNumber = document.getElementById("currentNumber");
+  window: document.getElementById("projectWindow"),
 
-const totalNumber = document.getElementById("totalNumber");
+  current: document.getElementById("currentNumber"),
 
-const titleEl = document.getElementById("projectTitle");
+  total: document.getElementById("totalNumber"),
 
-const descriptionEl = document.getElementById("projectDescription");
+  title: document.getElementById("projectTitle"),
 
-const caseLink = document.getElementById("caseLink");
+  description: document.getElementById("projectDescription"),
 
-const previousButton = document.getElementById("previous");
+  previous: document.getElementById("previous"),
 
-const nextButton = document.getElementById("next");
-
-
-// ========================================
-// CAROUSEL STATE
-// ========================================
-
-let currentIndex = 4;
-
-let pointerStartX = 0;
-
-let pointerDeltaX = 0;
-
-let isDragging = false;
-
-let dragMoved = false;
-
-
-// ========================================
-// NUMBER FORMATTING
-// ========================================
-
-const formatNumber = number => {
-
-  return String(number).padStart(2, "0");
+  next: document.getElementById("next")
 
 };
 
 
-// ========================================
-// BUILD PROJECT SLIDES
-// ========================================
+// STOP IF CAROUSEL IS NOT PRESENT
 
-function buildSlides() {
+if (Object.values(elements).every(Boolean)) {
 
-  projects.forEach((project, index) => {
+  let currentIndex = 4;
 
-    const slide = document.createElement("article");
+  let pointerStartX = 0;
+  let pointerDeltaX = 0;
 
-    slide.className = "project-slide";
+  let isDragging = false;
+  let dragMoved = false;
 
-    slide.setAttribute(
-      "aria-label",
-      `${index + 1} of ${projects.length}`
+
+  // FORMAT NUMBERS
+
+  const formatNumber = number =>
+    String(number).padStart(2, "0");
+
+
+  // BUILD CAROUSEL SLIDES
+
+  function buildSlides() {
+
+    const fragment = document.createDocumentFragment();
+
+    projects.forEach((project, index) => {
+
+      const slide = document.createElement("article");
+
+      slide.className = "project-slide";
+
+      slide.setAttribute(
+        "aria-label",
+        `Project ${index + 1} of ${projects.length}`
+      );
+
+
+      const visual = document.createElement("div");
+
+      visual.className = "project-visual";
+
+
+      const image = document.createElement("img");
+
+      image.src = project.image;
+
+      image.alt = `${project.title} project presentation`;
+
+      image.draggable = false;
+
+      image.loading = index === currentIndex ? "eager" : "lazy";
+
+
+      image.addEventListener("error", () => {
+
+        image.remove();
+
+        visual.classList.add("image-missing");
+
+      }, { once: true });
+
+
+      visual.appendChild(image);
+
+      slide.appendChild(visual);
+
+      fragment.appendChild(slide);
+
+    });
+
+
+    elements.track.appendChild(fragment);
+
+    elements.total.textContent = formatNumber(projects.length);
+
+  }
+
+
+  // UPDATE CAROUSEL
+
+  function updateCarousel(animate = true) {
+
+    const slideWidth =
+      elements.window.getBoundingClientRect().width;
+
+
+    elements.track.style.transition = animate
+      ? "transform 650ms cubic-bezier(.22,.7,.2,1)"
+      : "none";
+
+
+    elements.track.style.transform =
+      `translate3d(${-currentIndex * slideWidth}px, 0, 0)`;
+
+
+    const project = projects[currentIndex];
+
+
+    elements.current.textContent =
+      formatNumber(currentIndex + 1);
+
+    elements.title.textContent =
+      project.title;
+
+    elements.description.textContent =
+      project.description;
+
+
+    elements.previous.disabled =
+      currentIndex === 0;
+
+    elements.next.disabled =
+      currentIndex === projects.length - 1;
+
+  }
+
+
+  // GO TO PROJECT
+
+  function goTo(index) {
+
+    currentIndex = Math.max(
+      0,
+      Math.min(index, projects.length - 1)
+    );
+
+    updateCarousel();
+
+  }
+
+
+  // FINISH DRAGGING
+
+  function finishDrag() {
+
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    elements.window.classList.remove("is-dragging");
+
+
+    const threshold = Math.max(
+      45,
+      elements.window.clientWidth * 0.12
     );
 
 
-    const visual = document.createElement("div");
+    if (pointerDeltaX < -threshold) {
 
-    visual.className = "project-visual";
+      currentIndex = Math.min(
+        currentIndex + 1,
+        projects.length - 1
+      );
 
-
-    const img = document.createElement("img");
-
-    img.src = project.image;
-
-    img.alt = `${project.title} project presentation`;
-
-    img.draggable = false;
+    }
 
 
-    img.addEventListener("error", () => {
+    if (pointerDeltaX > threshold) {
 
-      img.remove();
+      currentIndex = Math.max(
+        currentIndex - 1,
+        0
+      );
 
-      visual.classList.add("image-missing");
-
-    }, { once: true });
+    }
 
 
-    visual.appendChild(img);
+    updateCarousel();
 
-    slide.appendChild(visual);
+    pointerDeltaX = 0;
 
-    track.appendChild(slide);
+  }
+
+
+  // NAVIGATION BUTTONS
+
+  elements.previous.addEventListener("click", () => {
+
+    goTo(currentIndex - 1);
 
   });
 
 
-  totalNumber.textContent = formatNumber(projects.length);
+  elements.next.addEventListener("click", () => {
 
-}
+    goTo(currentIndex + 1);
 
-
-// ========================================
-// UPDATE CAROUSEL
-// ========================================
-
-function updateCarousel(animate = true) {
-
-  track.style.transition = animate
-    ? "transform 650ms cubic-bezier(.22,.7,.2,1)"
-    : "none";
+  });
 
 
-  const slideWidth = windowEl.getBoundingClientRect().width;
+  // POINTER DOWN
 
-  track.style.transform =
-    `translate3d(${-currentIndex * slideWidth}px, 0, 0)`;
+  elements.window.addEventListener("pointerdown", event => {
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    isDragging = true;
+
+    dragMoved = false;
+
+    pointerStartX = event.clientX;
+
+    pointerDeltaX = 0;
+
+    elements.window.classList.add("is-dragging");
+
+    elements.track.style.transition = "none";
+
+    elements.window.setPointerCapture(event.pointerId);
+
+  });
 
 
-  const project = projects[currentIndex];
+  // POINTER MOVE
+
+  elements.window.addEventListener("pointermove", event => {
+
+    if (!isDragging) return;
 
 
-  // Update counter
-
-  currentNumber.textContent =
-    formatNumber(currentIndex + 1);
+    pointerDeltaX = event.clientX - pointerStartX;
 
 
-  // Update project information
+    if (Math.abs(pointerDeltaX) > 5) {
 
-  titleEl.textContent = project.title;
+      dragMoved = true;
 
-  descriptionEl.textContent = project.description;
+    }
 
 
-  // Update case link
+    const width =
+      elements.window.getBoundingClientRect().width;
 
-  caseLink.href = project.url;
 
-  caseLink.setAttribute(
-    "aria-label",
-    `View case: ${project.title}`
+    const offset =
+      (-currentIndex * width) + pointerDeltaX;
+
+
+    elements.track.style.transform =
+      `translate3d(${offset}px, 0, 0)`;
+
+  });
+
+
+  // POINTER UP / CANCEL
+
+  elements.window.addEventListener(
+    "pointerup",
+    finishDrag
+  );
+
+  elements.window.addEventListener(
+    "pointercancel",
+    finishDrag
+  );
+
+  elements.window.addEventListener(
+    "lostpointercapture",
+    finishDrag
   );
 
 
-  // Disable arrows at carousel boundaries
+  // PREVENT CLICK AFTER DRAG
 
-  previousButton.disabled = currentIndex === 0;
+  elements.window.addEventListener("click", event => {
 
-  nextButton.disabled = currentIndex === projects.length - 1;
-
-
-  previousButton.style.opacity =
-    previousButton.disabled ? ".35" : "1";
-
-  nextButton.style.opacity =
-    nextButton.disabled ? ".35" : "1";
-
-}
-
-
-// ========================================
-// NAVIGATION
-// ========================================
-
-function goTo(index) {
-
-  currentIndex = Math.max(
-    0,
-    Math.min(index, projects.length - 1)
-  );
-
-  updateCarousel();
-
-}
-
-
-previousButton.addEventListener("click", () => {
-
-  goTo(currentIndex - 1);
-
-});
-
-
-nextButton.addEventListener("click", () => {
-
-  goTo(currentIndex + 1);
-
-});
-
-
-// ========================================
-// DRAG & SWIPE
-// ========================================
-
-windowEl.addEventListener("pointerdown", event => {
-
-  if (event.pointerType === "mouse" && event.button !== 0) {
-    return;
-  }
-
-  isDragging = true;
-
-  dragMoved = false;
-
-  pointerStartX = event.clientX;
-
-  pointerDeltaX = 0;
-
-  windowEl.classList.add("is-dragging");
-
-  track.style.transition = "none";
-
-  windowEl.setPointerCapture(event.pointerId);
-
-});
-
-
-windowEl.addEventListener("pointermove", event => {
-
-  if (!isDragging) return;
-
-
-  pointerDeltaX = event.clientX - pointerStartX;
-
-
-  if (Math.abs(pointerDeltaX) > 5) {
-
-    dragMoved = true;
-
-  }
-
-
-  const width = windowEl.getBoundingClientRect().width;
-
-  const offset =
-    (-currentIndex * width) + pointerDeltaX;
-
-
-  track.style.transform =
-    `translate3d(${offset}px, 0, 0)`;
-
-});
-
-
-// ========================================
-// FINISH DRAG
-// ========================================
-
-function finishDrag() {
-
-  if (!isDragging) return;
-
-  isDragging = false;
-
-  windowEl.classList.remove("is-dragging");
-
-
-  const threshold = Math.max(
-    45,
-    windowEl.clientWidth * 0.12
-  );
-
-
-  if (pointerDeltaX < -threshold) {
-
-    currentIndex = Math.min(
-      currentIndex + 1,
-      projects.length - 1
-    );
-
-  }
-
-
-  if (pointerDeltaX > threshold) {
-
-    currentIndex = Math.max(
-      currentIndex - 1,
-      0
-    );
-
-  }
-
-
-  updateCarousel();
-
-  pointerDeltaX = 0;
-
-}
-
-
-windowEl.addEventListener("pointerup", finishDrag);
-
-windowEl.addEventListener("pointercancel", finishDrag);
-
-windowEl.addEventListener("lostpointercapture", finishDrag);
-
-
-// ========================================
-// PREVENT ACCIDENTAL CLICKS AFTER DRAGGING
-// ========================================
-
-windowEl.addEventListener("click", event => {
-
-  if (dragMoved) {
+    if (!dragMoved) return;
 
     event.preventDefault();
 
@@ -480,48 +432,62 @@ windowEl.addEventListener("click", event => {
 
     dragMoved = false;
 
-  }
-
-}, true);
+  }, true);
 
 
-// ========================================
-// KEYBOARD NAVIGATION
-// ========================================
+  // KEYBOARD NAVIGATION
 
-document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", event => {
 
-  if (event.key === "ArrowLeft") {
-
-    goTo(currentIndex - 1);
-
-  }
-
-  if (event.key === "ArrowRight") {
-
-    goTo(currentIndex + 1);
-
-  }
-
-});
+    if (
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    ) {
+      return;
+    }
 
 
-// ========================================
-// RESPONSIVE RESIZING
-// ========================================
+    const target = event.target;
 
-window.addEventListener("resize", () => {
+
+    if (
+      target instanceof HTMLElement &&
+      /INPUT|TEXTAREA|SELECT|BUTTON|A/.test(target.tagName)
+    ) {
+      return;
+    }
+
+
+    if (event.key === "ArrowLeft") {
+
+      goTo(currentIndex - 1);
+
+    }
+
+
+    if (event.key === "ArrowRight") {
+
+      goTo(currentIndex + 1);
+
+    }
+
+  });
+
+
+  // RESPONSIVE RESIZING
+
+  window.addEventListener("resize", () => {
+
+    updateCarousel(false);
+
+  });
+
+
+  // INITIALISE
+
+  buildSlides();
 
   updateCarousel(false);
 
-});
-
-
-// ========================================
-// INITIALISE
-// ========================================
-
-buildSlides();
-
-updateCarousel(false);
-
+}
