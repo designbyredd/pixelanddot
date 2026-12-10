@@ -334,6 +334,7 @@ body {
     font-size: 20px;
 }
 
+/* old Nav 
 .navigation {
     grid-column: 2;
     grid-row: 1;
@@ -359,6 +360,81 @@ body {
 
 .nav-button:active {
     transform: scale(.9);
+} */
+
+/* ------------------------------
+   SCROLL NAVIGATION
+------------------------------ */
+
+.scroll-nav {
+  position: fixed;
+  z-index: 1000;
+
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  padding: 19px var(--page-padding);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: var(--background);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+
+  transform: translateY(-110%);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease,
+    visibility 0.4s ease;
+}
+
+.scroll-nav.visible {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* NAV LOGO */
+
+.nav-logo {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 17px;
+  letter-spacing: -0.06em;
+}
+
+.nav-logo strong {
+  font-weight: 800;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 3vw, 40px);
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.45;
 }
 
 .counter {
