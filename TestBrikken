@@ -7,7 +7,7 @@
 
   <title>designby.redd — Independent Design</title>
 
-  <link rel="stylesheet" href="styleBrikken.css">
+  <link rel="stylesheet" href="stylebrikken.css">
 </head>
 
 <body>
@@ -111,7 +111,7 @@
   </main>
 
 
-  <script src="script.js"></script>
+  <script src="scriptbrikken.js"></script>
 
 </body>
 </html>
