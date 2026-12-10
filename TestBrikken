@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>designby.redd — Independent Design</title>
+
+  <link rel="stylesheet" href="styleBrikken.css">
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+
+    <div class="hero-inner">
+
+      <!-- Large studio name -->
+      <div class="hero-heading">
+        <span>designby.</span><span class="redd">redd</span>
+      </div>
+
+      <!-- Main graphic -->
+      <div class="hero-graphic">
+        <img
+          src="images/redd-graphic.svg"
+          alt="REDD graphic"
+        >
+      </div>
+
+      <!-- Intro and CTA -->
+      <div class="hero-bottom">
+
+        <div class="hero-intro">
+          <p class="intro-label">INDEPENDENT DESIGNER</p>
+
+          <h1>
+            Independent design.<br>
+            Thoughtful collaboration.
+          </h1>
+
+          <p class="intro-description">
+            Branding, web and print design.
+            Working with businesses to turn good ideas
+            into meaningful design.
+          </p>
+
+          <a href="#work" class="hero-cta">
+            EXPLORE SELECTED WORK <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-index">
+          <span>BRANDING</span>
+          <span>WEB</span>
+          <span>PRINT</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- SCROLL NAVIGATION -->
+  <nav class="scroll-nav" id="scrollNav">
+
+    <a href="#top" class="nav-logo">
+      designby.<strong>redd</strong>
+    </a>
+
+    <div class="nav-links">
+      <a href="#work">WORK</a>
+      <a href="#why-redd">WHY REDD</a>
+      <a href="#about">ABOUT</a>
+      <a href="#support">SUPPORT</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+
+  </nav>
+
+
+  <!-- DEMONSTRATION SECTIONS -->
+  <!-- Replace these with your actual website sections -->
+
+  <main>
+
+    <section id="work" class="demo-section">
+      <h2>Selected work.</h2>
+    </section>
+
+    <section id="why-redd" class="demo-section">
+      <h2>Why REDD.</h2>
+    </section>
+
+    <section id="about" class="demo-section">
+      <h2>About.</h2>
+    </section>
+
+    <section id="support" class="demo-section">
+      <h2>Ways to work together.</h2>
+    </section>
+
+    <section id="contact" class="demo-section">
+      <h2>Let's talk.</h2>
+    </section>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
