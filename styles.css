@@ -420,6 +420,8 @@ body {
     font-size: 17px;
 }
 
+/* MOBILE */
+
 @media (max-width: 900px) {
     :root {
         --gutter: 22px;
@@ -454,6 +456,21 @@ body {
     .project-caption {
         grid-column: 1 / 5;
     }
+}
+
+@media (max-width: 768px) {
+
+    .intro-graphic {
+        right: -10%;
+        width: 65%;
+        height: 45svh;
+        opacity: 0.7;
+    }
+
+    .hero {
+        width: 100%;
+    }
+
 }
 
 @media (max-width: 600px) {
