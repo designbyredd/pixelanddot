@@ -12,7 +12,7 @@ const projects = [
   {
     title: "Project One",
     description: "Brand identity | Art direction | 2024",
-    image: "images/project-01.webp"
+    image: "dbr Carousel 2027_0019s_0001_1.jpg"
   },
 
   {
