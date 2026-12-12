@@ -18,31 +18,31 @@ const projects = [
   {
     title: "Project Two",
     description: "Website design | Development | 2024",
-    image: "images/project-02.webp"
+    image: "dbr Carousel 2027_0018s_0000_2.jpg"
   },
 
   {
     title: "Project Three",
     description: "Branding | Design for print | 2024",
-    image: "images/project-03.webp"
+    image: "dbr Carousel 2027_0017s_0000_3.jpg"
   },
 
   {
     title: "Project Four",
     description: "Digital design | UX & UI | 2024",
-    image: "images/project-04.webp"
+    image: "dbr Carousel 2027_0016s_0000_4.jpg"
   },
 
   {
     title: "Vienna Insurance Group",
     description: "Corporate Platform | UX & UI Design, Senior Art Direction | for Kraftwerk | 2023 – today",
-    image: "images/project-05.webp"
+    image: "dbr Carousel 2027_0015s_0000_5.jpg"
   },
 
   {
     title: "Project Six",
     description: "Brand identity | Website design | 2023",
-    image: "images/project-06.webp"
+    image: "dbr Carousel 2027_0014s_0000_6.jpg"
   },
 
   {
